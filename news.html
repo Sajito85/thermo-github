@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="assets/css/modern.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>News | Thermo-Fluids & Energy Systems (TFES) Research Group</title>
+
+  <!-- Professional fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --brand-bg:#003366;
+      --brand-accent:#d32f2f;
+      --text:#333;
+      --text-on-dark:#fff;
+      --container-max:72ch;
+    }
+
+    html{-webkit-text-size-adjust:100%;}
+    body{
+      font-family:'Inter','Open Sans',Arial,sans-serif;
+      margin:0;
+      line-height:1.6;
+      background-color:#f4f4f4;
+      color:var(--text);
+      font-size:clamp(15px,1.6vw + 12px,18px);
+      overflow-wrap:anywhere;
+      hyphens:auto;
+    }
+
+    header{
+      background:var(--brand-bg);
+      color:var(--text-on-dark);
+      padding:20px;
+    }
+    .header-content{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:12px;
+    }
+    .header-logo{
+      height:120px;
+      max-width:320px;
+      object-fit:contain;
+      padding:5px;
+      background-color:#fff;
+      border-radius:2px;
+    }
+    .header-text{flex:1 1 320px;text-align:center;}
+    .header-text h1{
+      font-family:'Merriweather',serif;
+      font-weight:700;
+      margin:0 0 8px 0;
+      line-height:1.2;
+      font-size:clamp(22px,3.6vw,34px);
+      letter-spacing:.2px;
+    }
+
+    nav{margin-top:6px;}
+    nav a{
+      color:#fff;
+      margin:0 10px;
+      text-decoration:none;
+      font-weight:600;
+      white-space:nowrap;
+    }
+    nav a:hover{text-decoration:underline;}
+    .site-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
+
+    /* Hero */
+    .hero{
+      background:url('images/Clock Tower.jpg') no-repeat center center;
+      background-size:cover;
+      height:700px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+      text-align:center;
+      color:#fff;
+    }
+    .hero-overlay{
+      background:rgba(0,0,0,0.45);
+      padding:30px 20px;
+      border-radius:8px;
+      max-width:min(100%, var(--container-max));
+      opacity:0;
+      transform:translateY(20px);
+      animation:fadeInUp 1.2s ease-out forwards;
+    }
+    .hero-title{
+      font-family:'Merriweather',serif;
+      font-weight:700;
+      color:#fff;
+      font-size:clamp(22px,6.4vw,40px);
+      line-height:1.2;
+      margin:0 0 10px 0;
+      text-shadow:2px 2px 6px rgba(0,0,0,0.6);
+    }
+    .hero-subtitle{
+      font-weight:600;
+      color:#f1f1f1;
+      font-size:clamp(16px,4.4vw,22px);
+      line-height:1.4;
+      margin:0;
+      text-shadow:1px 1px 5px rgba(0,0,0,0.7);
+      opacity:0;
+      transform:translateY(10px);
+      animation:fadeInUp 1.2s ease-out forwards;
+      animation-delay:.5s;
+    }
+
+    /* Keyframes for fade-in */
+    @keyframes fadeInUp{
+      0%{opacity:0; transform:translateY(20px);}
+      100%{opacity:1; transform:translateY(0);}
+    }
+
+    main{
+      padding:40px 20px;
+      max-width:900px;
+      margin:auto;
+    }
+    section h2, section h3{
+      color:#FF0000;
+      font-family:'Merriweather',serif;
+      line-height:1.25;
+    }
+
+    .collaborators .logos{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:20px;
+      margin-top:20px;
+    }
+    .collaborators .logos img{
+      height:80px;
+      object-fit:contain;
+      padding:10px;
+      background-color:#fff;
+      border:1px solid #ddd;
+      border-radius:4px;
+    }
+
+    footer{
+      background:var(--brand-bg);
+      color:#fff;
+      text-align:center;
+      padding:20px;
+      margin-top:40px;
+    }
+
+    @media (max-width: 900px){
+      .hero{height:520px;}
+    }
+    @media (max-width: 768px){
+      .hero{height:420px;}
+      .header-content{flex-direction:column;text-align:center;}
+      .header-logo{height:100px;margin:6px 0;}
+      .header-text{order:-1;}
+      .collaborators .logos img{height:60px;}
+    }
+    @media (max-width: 480px){
+      .hero{height:360px;padding:8px;}
+      .hero-title{font-size:clamp(20px,7.2vw,28px);line-height:1.25;}
+      .hero-subtitle{font-size:clamp(14px,4.8vw,18px);}
+      nav a{margin:4px 6px;}
+      .header-logo{height:88px;}
+      p{text-align:left;}
+    }
+
+    img, video{max-width:100%;height:auto;}
+    main a{color:#0366d6; text-decoration:underline;}
+    main a:hover{color:#024ea2;}
+    main li img{max-width:100%; max-height:400px; width:auto; object-fit:contain;}
+    @media (max-width: 480px){
+      main li img{max-height:250px;}
+    }
+
+    /* News page */
+    .news-full{padding-left:0; list-style:none;}
+    .news-full > li{margin:0 0 30px 0; padding:0 0 24px 0; border-bottom:1px solid #ddd; scroll-margin-top:16px;}
+    .news-full > li:last-child{border-bottom:none;}
+    .news-full .news-title{font-family:'Merriweather',serif; color:#003366; font-size:1.15em; line-height:1.3; margin:0 0 8px 0;}
+    .news-full > li:target{background:#fffbe6; box-shadow:0 0 0 10px #fffbe6; border-radius:2px;}
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-content">
+      <img src="images/LOGO_full name.jpeg" alt="TFES Logo" class="header-logo left-logo" loading="lazy" />
+
+      <div class="header-text">
+        <h1>Thermo-Fluids &amp; Energy Systems (TFES) Research Group</h1>
+        <nav class="site-nav">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="research.html">Research</a>
+          <a href="people.html">People</a>
+          <a href="publications.html">Publications</a>
+          <a href="news.html">News</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+
+      <img src="images/TUD_RGB.png" alt="TU Dublin Logo" class="header-logo right-logo" loading="lazy" />
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>News</h2>
+      <ul class="news-full">
+        <li id="award-2026">
+          <h4 class="news-title">Younis Abdelsalam and Dr Sajad Alimohammadi win the Transformative Digital Solutions award</h4>
+          <strong>Nov 2026:</strong> <a href="younis.html">Younis Abdelsalam</a> and <a href="sajad.html">Dr Sajad Alimohammadi</a> won the Transformative Digital Solutions award in the Research Impact Case Study competition at the TU Dublin Research and Innovation Awards 2026, held on 16 November in the East Quad Concert Hall, Grangegorman.
+        Their case study, "A Virtual Data Centre That Catches What the Meters Miss", is based on Younis's PhD research in the TFES group, supervised by Dr Alimohammadi and <a href="https://www.tcd.ie/mecheng/staff/academic-staff/persoont/" target="_blank" rel="noopener">Prof. Tim Persoons</a> (Trinity College Dublin).
+        Cooling is the biggest energy use in a data centre after the IT equipment itself, yet operators often cannot see exactly where that energy goes.
+        Younis built a virtual data centre: a calibrated energy model of a real operating facility, validated against five years of data from the operator.
+        The model predicts cooling energy closely enough to catch problems that the site's own meters miss, and it lets operators test changes such as new cooling controls, chiller upgrades, solar PV and waste heat recovery before they invest.
+        The work is published in <em>Applied Thermal Engineering</em>, and TU Dublin is now exploring its commercial use.
+        Many thanks to our industry partner for giving us access to the site and its data.
+        <a href="https://www.tudublin.ie/explore/news/tu-dublin-celebrates-research-excellence-and-growing-commercial-impact-at-2026-awards.php" target="_blank" rel="noopener">TU Dublin article</a> | <a href="https://doi.org/10.1016/j.applthermaleng.2026.130340" target="_blank" rel="noopener">Read the paper</a> | <a href="younis.html">More about Younis's research</a>
+        <div style="display:flex; gap:10px; align-items:flex-start; margin-top:10px; max-width:600px;">
+          <img src="images/Younis-Award-2026-1.jpg" alt="Transformative Digital Solutions award, TU Dublin Research and Innovation Awards 2026" style="flex:0.666 1 0px; min-width:0; height:auto; max-height:none; border-radius:6px;">
+          <img src="images/Younis-Award-2026-2.jpg" alt="Portrait for the Transformative Digital Solutions award news, TU Dublin Research and Innovation Awards 2026" style="flex:1.015 1 0px; min-width:0; height:auto; max-height:none; border-radius:6px;">
+        </div></li>
+
+        <li id="rte-brainstorm-2026">
+          <h4 class="news-title">What happens to all the heat generated by Irish data centres?</h4>
+          <strong>Oct 2026:</strong> <a href="sajad.html">Dr Sajad Alimohammadi</a>'s article "What happens to all the heat generated by Irish data centres?" was published on RTÉ Brainstorm.
+        Public debate has focused on how much electricity data centres use, yet almost all of that electricity ends up as heat.
+        Drawing on the group's research on data centre cooling and waste heat recovery, the article asks how much of that heat could warm homes and buildings, looking at the Tallaght District Heating Scheme, heat pumps that upgrade the warm water from liquid-cooled AI servers, and the new EU rules on heat reuse.
+        <a href="https://www.rte.ie/brainstorm/2026/1006/1593501-data-centres-energy-waste-heat-district-heating-schemes/" target="_blank" rel="noopener">Read the article on RTÉ Brainstorm</a></li>
+
+        <li id="delara-phd-2026">
+          <h4 class="news-title">Delara Soltani passes her PhD viva</h4>
+          <strong>Jul 2026:</strong> Congratulations to <a href="delara.html">Delara Soltani</a>, who successfully defended her PhD thesis, "Micro Synthetic Jets for Enhanced Microscale Mixing Applications", at her viva voce examination. Delara becomes the first female PhD graduate of the Thermo-Fluids and Energy Systems (TFES) Research Group. Her research, supervised by <a href="sajad.html">Dr Sajad Alimohammadi</a> and <a href="https://www.tcd.ie/mecheng/staff/academic-staff/persoont/" target="_blank" rel="noopener">Prof. Tim Persoons</a> (Trinity College Dublin), looks at adjacent micro synthetic jets: pairs of tiny pulsating jets placed side by side in a microchannel. Using computational fluid dynamics (CFD), she showed how the interaction between the two jets can improve mixing and pumping in microfluidic devices and the cooling of microelectronics. Many thanks to <a href="https://researchprofiles.tudublin.ie/en/persons/marek-rebow-2/" target="_blank" rel="noopener">Dr Marek Rebow</a> for chairing the viva, and to the examiners, <a href="https://www.tudublin.ie/explore/faculties-and-schools/engineering-built-environment/mechanical-engineering/people/staff/fergal-boyle.php" target="_blank" rel="noopener">Prof. Fergal Boyle</a> (internal, TU Dublin) and <a href="https://www.dkit.ie/staff-directory/fergal-orourke" target="_blank" rel="noopener">Dr Fergal O'Rourke</a> (external, Dundalk Institute of Technology). We would also like to thank <a href="https://pure.qub.ac.uk/en/persons/juliana-early/" target="_blank" rel="noopener">Prof. Juliana Early</a> (Queen's University Belfast), who examined Delara at her confirmation examination earlier in her PhD. <a href="delara.html">More about Delara's research</a><br><img src="images/Delara-Soltani-PhD-2026.jpg" alt="Delara Soltani" style="margin-top:10px; max-width:100%; border-radius:6px;"></li>
+
+        <li id="guest-editor-2026">
+          <h4 class="news-title">Guest Editor of a special issue on cloud computing and data centres</h4>
+          <strong>2026:</strong> Dr Sajad Alimohammadi is serving as Guest Editor, alongside <a href="https://researchportal.bath.ac.uk/en/persons/geoff-hammond/" target="_blank" rel="noopener">Prof. Geoffrey Hammond</a> and <a href="https://en.wikipedia.org/wiki/Brian_Norton_(engineer)" target="_blank" rel="noopener">Prof. Brian Norton</a>, for a new special issue on "Energy and Environmental Impacts of Cloud Computing and Data Centres" in the journal <em>Energy</em> (Emerald Publishing). Topics include energy-efficient cloud computing, advanced cooling and thermal management, AI-driven optimisation, waste heat recovery, water sustainability, and lifecycle assessment of ICT infrastructure. Submission deadline: 30 September 2026. <a href="https://www.emeraldgrouppublishing.com/calls-for-papers/energy-and-environmental-impacts-cloud-computing-and-data-centres" target="_blank" rel="noopener">Full Call for Papers</a><br>  <br><a href="https://www.emeraldgrouppublishing.com/calls-for-papers/energy-and-environmental-impacts-cloud-computing-and-data-centres" target="_blank" rel="noopener" style="display:inline-block; margin-top:12px; max-width:520px; border:1px solid #ddd; border-radius:8px; overflow:hidden; text-decoration:none; color:#333; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,0.1);"><div style="background:#006B54; padding:16px 20px; display:flex; align-items:center; gap:12px;"><svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#fff"/><text x="20" y="27" text-anchor="middle" font-family="Georgia,serif" font-size="26" font-weight="bold" fill="#006B54">e</text></svg><span style="color:#fff; font-size:1em; font-weight:700; letter-spacing:0.5px;">emerald PUBLISHING</span></div><div style="padding:16px 20px;"><div style="font-size:1.1em; font-weight:700; color:#222; margin-bottom:8px;">Energy and Environmental Impacts of Cloud Computing and Data Centres</div><div style="font-size:0.9em; color:#555; margin-bottom:4px;">Special Issue - Call for Papers</div><div style="font-size:0.85em; color:#006B54; font-weight:600;">Deadline: 30 September 2026</div><div style="font-size:0.8em; color:#999; margin-top:8px;">emeraldgrouppublishing.com</div></div></a></li>
+
+        <li id="yai-2026">
+          <h4 class="news-title">Dr Sajad Alimohammadi joins Young Academy Ireland</h4>
+          <strong>Mar 2026:</strong> Dr Sajad Alimohammadi appointed as a member of Young Academy Ireland (YAI) at the Royal Irish Academy, recognised for his research in thermal sciences and sustainable digital infrastructure. <a href="https://www.ria.ie/2026/03/12/young-academy-ireland-welcomes-21-new-members/" target="_blank" rel="noopener">Read more</a><br><img src="images/Royal_Irish_Academy_055.png" alt="Dr Sajad Alimohammadi presenting at the Royal Irish Academy" style="margin-top:10px; max-width:100%; border-radius:6px;"><br><img src="images/YAI.png" alt="Young Academy Ireland 2026 cohort at the Royal Irish Academy" style="margin-top:10px; max-width:100%; border-radius:6px;"><br><img src="images/Royal_Irish_Academy_101 (1).jpg" alt="Royal Irish Academy" style="margin-top:10px; max-width:100%; border-radius:6px;"><br><img src="images/Royal_Irish_Academy_035.jpg" alt="Dr Sajad Alimohammadi at the Royal Irish Academy" style="margin-top:10px; max-width:100%; border-radius:6px;"></li>
+
+        <li id="itherm-2025">
+          <h4 class="news-title">David Salter nominated for an ITherm 2025 Best Paper Award</h4>
+          <strong>Jun 2025:</strong> David Salter nominated for an ITherm 2025 Best Paper Award (System-Level Thermal Management). <a href="https://timpersoons.org/news/" target="_blank" rel="noopener">Read more</a></li>
+
+        <li id="ijts-2025">
+          <h4 class="news-title">New paper on dual jet flow in the International Journal of Thermal Sciences</h4>
+          <strong>May 2025:</strong> New journal article by Murphy, Alimohammadi and O'Shaughnessy in International Journal of Thermal Sciences (dual jet flow; PIV and heat transfer). <a href="https://doi.org/10.1016/j.ijthermalsci.2025.109699" target="_blank" rel="noopener">Read the paper</a></li>
+
+        <li id="micromixing-2024">
+          <h4 class="news-title">Invited review on micromixing strategies</h4>
+          <strong>Nov 2024:</strong> Delara Soltani, Prof. Tim Persoons and Dr Sajad Alimohammadi publish an invited review "Micromixing strategies for efficient mixing processes" in Journal of Micromechanics and Microengineering (Open Access). <a href="https://doi.org/10.1088/1361-6439/ad809a" target="_blank" rel="noopener">Read the paper</a></li>
+
+        <li id="soundscapes-2024">
+          <h4 class="news-title">Dr Robiul Hossain co-authors a review on indoor soundscapes</h4>
+          <strong>Nov 2024:</strong> Dr Robiul Hossain co-authors a systematic review on indoor soundscapes and psycho-acoustics in Building Acoustics. <a href="https://doi.org/10.1177/1351010X241294151" target="_blank" rel="noopener">Read the paper</a></li>
+
+        <li id="crossland-2024">
+          <h4 class="news-title">Delara Soltani wins 3rd place at the 27th Sir Bernard Crossland Symposium</h4>
+          <strong>Sept 2024:</strong> PhD student Delara Soltani wins 3rd Place in the Best Paper Presentation Competition at the 27th Sir Bernard Crossland Symposium (Queen's University Belfast), presenting her research on "Investigating the Effect of Adjacent Synthetic Jets on Fluid Flow Dynamics in a Microchannel". The symposium, organised in association with Engineers Ireland and the Council of Professors of Mechanical Engineering, is a prestigious annual conference showcasing early-stage PhD research across Ireland. <a href="https://www.tudublin.ie/explore/faculties-and-schools/engineering-built-environment/mechanical-engineering/news-events-competitions/news/phd-student-secures-third-place-at-the-27th-sir-bernard-crossland-symposium.php" target="_blank" rel="noopener">Read more</a><br><img src="images/2024-09-Delara-Soltani-QUB-Symposium-Main.jpg" alt="Delara Soltani at the 27th Sir Bernard Crossland Symposium" style="margin-top:10px; max-width:100%; border-radius:6px;"></li>
+
+        <li id="fulbright-2023">
+          <h4 class="news-title">Eoin Oude Essink awarded a Fulbright-Enterprise Ireland Scholarship</h4>
+          <strong>2023-2024:</strong> Eoin H. Oude Essink awarded a Fulbright-Enterprise Ireland Scholarship as visiting researcher at Purdue University's Cooling Technologies Research Center. <a href="https://www.marei.ie/eoin-oude-essink-receives-the-fulbright-award-for-2023-2024/" target="_blank" rel="noopener">Read more</a><br><img src="images/Eoin Fullbright.png" alt="Eoin Oude Essink Fulbright Award" style="margin-top:10px; max-width:100%; border-radius:6px;"><br><img src="images/Eoin Fullbright 2.jpg" alt="Eoin Oude Essink at Purdue University" style="margin-top:10px; max-width:100%; border-radius:6px;"></li>
+
+        <li id="ecr-award-2023">
+          <h4 class="news-title">TU Dublin's inaugural Early Career Researcher Award for Dr Sajad Alimohammadi</h4>
+          <strong>Oct 2023:</strong> TU Dublin honours Dr Sajad Alimohammadi with the inaugural Early Career Researcher Award at the Research and Innovation Awards ceremony, recognising the significant impact of his work in thermal sciences and energy efficiency for data centres. <a href="https://www.tudublin.ie/research-innovation/news/archive-2024/early-career-researcher-award---dr-sajad-alimohammadi.php" target="_blank" rel="noopener">Read more</a><br><img src="images/Sajad Award.jpg" alt="Dr Sajad Alimohammadi receiving the Early Career Researcher Award" style="margin-top:10px; max-width:100%; border-radius:6px;"><br><img src="images/Sajad Award 2.webp" alt="Dr Sajad Alimohammadi at the TU Dublin Research and Innovation Awards" style="margin-top:10px; max-width:100%; border-radius:6px;"></li>
+
+        <li id="ntopology-2022">
+          <h4 class="news-title">Eoin and Tadhg-Lorcan Oude Essink win the nTopology/EOS Responsible Part Challenge</h4>
+          <strong>17 Aug 2022:</strong> Brothers Eoin and Tadhg-Lorcan Oude Essink win the 2022 nTopology/EOS Responsible Part Challenge with an innovative heat sink design. <a href="https://www.tudublin.ie/research-innovation/news/archive-2022/mechanical-engineering-brother-duo-triumph-in-prestigious-design-engineering-competitions.php" target="_blank" rel="noopener">Read more</a><br><img src="images/Eoin nTop.jpg" alt="Eoin and Tadhg-Lorcan Oude Essink nTopology Challenge winners" style="margin-top:10px; max-width:100%; border-radius:6px;"></li>
+
+        <li id="crossland-2022">
+          <h4 class="news-title">Eoin Oude Essink places third at the 25th Sir Bernard Crossland Symposium</h4>
+          <strong>2022:</strong> TU Dublin's Eoin H. Oude Essink wins third at the 25th Sir Bernard Crossland Symposium.<br><img src="images/Eoin Crossland.jpg" alt="Eoin Oude Essink at the 25th Sir Bernard Crossland Symposium" style="margin-top:10px; max-width:100%; border-radius:6px;"></li>
+
+        <li id="harvey-rosten-2020">
+          <h4 class="news-title">Harvey Rosten Award for Excellence for Dr Sajad Alimohammadi and Prof. Tim Persoons</h4>
+          <strong>2020:</strong> International recognition: Dr Sajad Alimohammadi and Prof. Tim Persoons win the Harvey Rosten Award for Excellence in the Physical Design of Electronics, for their work on a linear air amplifier as a more reliable alternative to rotary fans for data centre server cooling. <a href="https://www.tudublin.ie/explore/news/archive-2021/2020-harvey-rosten-award-for-excellence-in-the-physical-design-of-electronics-to-tu-dublin-and-trinity-researchers.php" target="_blank" rel="noopener">TU Dublin article</a> | <a href="https://research.ie/what-we-do/loveirishresearch/blog/spotlight-on-research-dr-sajad-alimohammadi/" target="_blank" rel="noopener">IRC Spotlight</a><br><img src="images/Harvey-Rosten-Award-Main.webp" alt="Harvey Rosten Award for Excellence" style="margin-top:10px; max-width:100%; border-radius:6px;"><br><img src="images/Harvey-Rosten-Award-Main-2.jpg" alt="Dr Sajad Alimohammadi and Prof Tim Persoons Harvey Rosten Award" style="margin-top:10px; max-width:100%; border-radius:6px;"></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Thermo-Fluids &amp; Energy Systems (TFES) Research Group – Technological University Dublin
+  </footer>
+</body>
+</html>
